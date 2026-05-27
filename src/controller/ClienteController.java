@@ -21,12 +21,18 @@ public class ClienteController {
 
     public void salvar() {
         String nome = tela.getTxtNome().getText().trim();
-        String email = tela.getTxtEmail().getText().trim();
+        String sobrenome = tela.getTxtSobrenome().getText().trim();
+        String nomeMae = tela.getTxtNomeMae().getText().trim();
+        String nomePai = tela.getTxtNomePai().getText().trim();
+        String CPF = tela.getTxtCPF().getText().trim();
+        String dataNascimento = tela.getTxtDataNascimento().getText().trim();
+        String endereco = tela.getTxtEndereco().getText().trim();
+        String CEP = tela.getTxtCEP().getText().trim();
 
-        if (nome.isEmpty() || email.isEmpty()) {
+        if (nome.isEmpty() || sobrenome.isEmpty() || nomeMae.isEmpty() || CPF.isEmpty() || dataNascimento.isEmpty() || endereco.isEmpty() || CEP.isEmpty() ) {
             JOptionPane.showMessageDialog(
                 tela,
-                "Preencha os campos nome e email.",
+                "Preencha os campos obrigatórios.",
                 "Atenção",
                 JOptionPane.WARNING_MESSAGE
             );
@@ -37,11 +43,26 @@ public class ClienteController {
             String idTexto = tela.getTxtId().getText().trim();
 
             if (idTexto.isEmpty()) {
-                Cliente cliente = new Cliente(nome, email);
+                Cliente cliente = new Cliente(nome,
+                		sobrenome,
+                		nomeMae,
+                		nomePai,
+                		CPF,
+                		dataNascimento,
+                		endereco,
+                		CEP
+                		);
                 clienteDAO.salvar(cliente);
                 JOptionPane.showMessageDialog(tela, "Cliente salvo com sucesso.");
             } else {
-                Cliente cliente = new Cliente(Integer.parseInt(idTexto), nome, email);
+                Cliente cliente = new Cliente(Integer.parseInt(idTexto), nome,
+                		sobrenome,
+                		nomeMae,
+                		nomePai,
+                		CPF,
+                		dataNascimento,
+                		endereco,
+                		CEP);
                 clienteDAO.atualizar(cliente);
                 JOptionPane.showMessageDialog(tela, "Cliente atualizado com sucesso.");
             }
@@ -102,7 +123,13 @@ public class ClienteController {
     public void limpar() {
         tela.getTxtId().setText("");
         tela.getTxtNome().setText("");
-        tela.getTxtEmail().setText("");
+        tela.getTxtSobrenome().setText("");
+        tela.getTxtNomeMae().setText("");
+        tela.getTxtNomePai().setText("");
+        tela.getTxtCPF().setText("");
+        tela.getTxtDataNascimento().setText("");
+        tela.getTxtEndereco().setText("");
+        tela.getTxtCEP().setText("");
         tela.getTxtNome().requestFocus();
         tela.getTabelaClientes().clearSelection();
     }
@@ -120,7 +147,14 @@ public class ClienteController {
                 modelo.addRow(new Object[] {
                     c.getId(),
                     c.getNome(),
-                    c.getEmail()
+                    c.getSobrenome(),
+                    c.getNomeMae(),
+                    c.getNomePai(),
+                    c.getCPF(),
+                    c.getDataNascimento(),
+                    c.getEndereco(),
+                    c.getCEP()
+                    
                 });
             }
 
@@ -140,7 +174,13 @@ public class ClienteController {
         if (linha != -1) {
             tela.getTxtId().setText(tela.getTabelaClientes().getValueAt(linha, 0).toString());
             tela.getTxtNome().setText(tela.getTabelaClientes().getValueAt(linha, 1).toString());
-            tela.getTxtEmail().setText(tela.getTabelaClientes().getValueAt(linha, 2).toString());
+            tela.getTxtSobrenome().setText(tela.getTabelaClientes().getValueAt(linha, 2).toString());
+            tela.getTxtNomeMae().setText(tela.getTabelaClientes().getValueAt(linha, 3).toString());
+            tela.getTxtNomePai().setText(tela.getTabelaClientes().getValueAt(linha, 4).toString());
+            tela.getTxtCPF().setText(tela.getTabelaClientes().getValueAt(linha, 5).toString());
+            tela.getTxtDataNascimento().setText(tela.getTabelaClientes().getValueAt(linha, 6).toString());
+            tela.getTxtEndereco().setText(tela.getTabelaClientes().getValueAt(linha, 7).toString());
+            tela.getTxtCEP().setText(tela.getTabelaClientes().getValueAt(linha, 8).toString());
         }
     }
 }

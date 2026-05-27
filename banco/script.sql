@@ -4,5 +4,12 @@ USE cadastro_java;
 CREATE TABLE IF NOT EXISTS cliente (
     id INT PRIMARY KEY AUTO_INCREMENT,
     nome VARCHAR(100) NOT NULL,
-    email VARCHAR(150) NOT NULL
+    sobrenome VARCHAR(150) NOT NULL,
+    nomeMae VARCHAR(100) NOT NULL,
+    nomePai VARCHAR(100),
+    CPF VARCHAR(100) NOT NULL,
+    dataNascimento VARCHAR(100) NOT NULL,
+    endereco VARCHAR(100) NOT NULL,
+    CEP VARCHAR(100) NOT NULL
 );
+
